@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Message</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fdf6f0;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+h1 { color: #d6336c; }
+p { max-width: 600px; margin: 20px auto; font-size: 18px; line-height: 1.5; }
+button {
+  background-color: #d6336c;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  margin: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+button:hover { background-color: #b52b57; }
+#message { display: none; }
+</style>
+</head>
+<body>
+
+<div id="message">
+<h1>Simmi… I Need to Tell You Something</h1>
+<p>
+Hey Simmi… I need to be completely honest with you, and I hope you’ll read this carefully.  
+You know me — I’ve always been someone who loved life, music, and, well… a lot of people along the way. Back when I was younger, I had girlfriends and all the chaos that came with it. I was carefree, wild, and maybe even reckless sometimes, but also I didn’t realize it back then.  
+
+But then I met you. And honestly, things felt… different. There’s something about you — it’s not like anyone I’ve ever met, and I’m taking a huge risk telling you this. You’re not just another person in my life. You’re… special. I can’t just ignore this — I want to share everything with you.  
+
+I’ve tried to brush it off, tried to tell myself it’s just a fleeting thought. But the truth is, I’ve started feeling something I never expected — something real. I think… I have feelings for you. And I had to tell you, because keeping it in feels wrong.  
+
+Now, I want to know how you feel simmi.
+</p>
+
+<div id="buttons">
+  <button onclick="reply('Yes')">Yes</button>
+  <button onclick="reply('No')">No</button>
+</div>
+</div>
+
+<script>
+(function() {
+
+    const expired = localStorage.getItem("expired");
+
+    // 🔴 If already expired → ALWAYS ask second password
+    if (expired === "true") {
+
+        let pass2 = prompt("Enter the second secret code:");
+
+        if (pass2 && pass2.trim() === "truefeelings") {
+
+            document.body.innerHTML = "<h1>APRIL FOOL 😂</h1><p>The message has self-destructed!</p>";
+            document.body.style.backgroundColor = "#ffcccc";
+
+            setTimeout(function() {
+                document.body.innerHTML = "<h1>💥 Message Deleted 💥</h1>";
+            }, 3000);
+
+        }
+
+        return;
+    }
+
+    const visitState = localStorage.getItem("visitState");
+
+    // ✅ FIRST TIME ONLY
+    if (!visitState) {
+
+        let pass1 = prompt("Enter the secret code to open the message:");
+
+        if (!pass1 || pass1.trim() !== "confession") {
+            alert("Wrong password!");
+            return;
+        }
+
+        document.getElementById("message").style.display = "block";
+        localStorage.setItem("visitState", "done");
+    }
+
+})();
+    
+
+// 🔥 CLICK → PERMANENT EXPIRE
+function reply(answer) {
+
+    const myNumber = "917678109021"; 
+    const message = encodeURIComponent("Simmi clicked: " + answer);
+    const waLink = `https://wa.me/${myNumber}?text=${message}`;
+
+    window.open(waLink, "_blank");
+
+    // 🔴 MARK EXPIRED
+    localStorage.setItem("expired", "true");
+
+    // Remove message
+    setTimeout(function() {
+        document.body.innerHTML = "<h1>💥 Message Expired 💥</h1>";
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
